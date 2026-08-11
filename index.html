@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Piyush Code Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Pyodide: Python in Browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            &lt;/&gt;
+        </div>
+
+        <div>
+            <div class="brand-name">
+                Piyush <span>Code Studio</span>
+            </div>
+
+            <div class="brand-subtitle">
+                Build • Code • Create
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="top-actions">
+
+        <button onclick="runCode()" class="run-btn">
+            ▶ Run
+        </button>
+
+        <button onclick="saveProject()">
+            💾 Save
+        </button>
+
+        <button onclick="downloadProject()">
+            ⬇ Export
+        </button>
+
+        <button onclick="clearEditor()">
+            🗑 Clear
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="side-title">
+            EXPLORER
+        </div>
+
+
+        <div class="project">
+
+            <div class="folder">
+                📁 Piyush-Project
+            </div>
+
+
+            <div
+                class="file active"
+                onclick="openFile('html')"
+            >
+                <span class="html-icon">●</span>
+                index.html
+            </div>
+
+
+            <div
+                class="file"
+                onclick="openFile('css')"
+            >
+                <span class="css-icon">●</span>
+                style.css
+            </div>
+
+
+            <div
+                class="file"
+                onclick="openFile('js')"
+            >
+                <span class="js-icon">●</span>
+                script.js
+            </div>
+
+
+            <div
+                class="file"
+                onclick="openFile('python')"
+            >
+                <span class="python-icon">●</span>
+                main.py
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div>⚙ Settings</div>
+
+            <div>👤 Piyush Developer</div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= CENTER ================= -->
+
+    <main class="center">
+
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <button
+                class="tab active"
+                data-file="html"
+                onclick="openFile('html')"
+            >
+                <span class="html-icon">●</span>
+                index.html
+            </button>
+
+
+            <button
+                class="tab"
+                data-file="css"
+                onclick="openFile('css')"
+            >
+                <span class="css-icon">●</span>
+                style.css
+            </button>
+
+
+            <button
+                class="tab"
+                data-file="js"
+                onclick="openFile('js')"
+            >
+                <span class="js-icon">●</span>
+                script.js
+            </button>
+
+
+            <button
+                class="tab"
+                data-file="python"
+                onclick="openFile('python')"
+            >
+                <span class="python-icon">●</span>
+                main.py
+            </button>
+
+        </div>
+
+
+        <!-- EDITOR -->
+
+        <div class="editor-wrapper">
+
+            <div class="line-numbers" id="lineNumbers">
+                1
+            </div>
+
+            <textarea
+                id="editor"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+            ></textarea>
+
+        </div>
+
+
+        <!-- CONSOLE -->
+
+        <div class="console">
+
+            <div class="console-header">
+
+                <div class="console-tabs">
+
+                    <span class="console-active">
+                        TERMINAL
+                    </span>
+
+                    <span>
+                        OUTPUT
+                    </span>
+
+                    <span>
+                        PROBLEMS
+                    </span>
+
+                </div>
+
+                <button onclick="clearConsole()">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <pre id="consoleOutput">
+Piyush Code Studio Terminal
+Ready...
+            </pre>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= RIGHT PREVIEW ================= -->
+
+    <aside class="preview-panel">
+
+        <div class="preview-header">
+
+            <div>
+                <strong>LIVE PREVIEW</strong>
+                <span class="online">
+                    ● Online
+                </span>
+            </div>
+
+            <div>
+
+                <button onclick="refreshPreview()">
+                    ↻
+                </button>
+
+                <button onclick="openPreview()">
+                    ↗
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <iframe
+            id="preview"
+            title="Live Preview"
+        ></iframe>
+
+    </aside>
+
+</div>
+
+
+<!-- ================= STATUS BAR ================= -->
+
+<footer class="statusbar">
+
+    <div>
+
+        <span>●</span>
+        Piyush Code Studio
+
+    </div>
+
+
+    <div>
+
+        <span id="language">
+            HTML
+        </span>
+
+        &nbsp; | &nbsp;
+
+        UTF-8
+
+        &nbsp; | &nbsp;
+
+        Spaces: 4
+
+    </div>
+
+
+    <div>
+
+        Made with ❤️ by Piyush
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
